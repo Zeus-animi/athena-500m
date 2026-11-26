@@ -6,10 +6,12 @@
 pure-C inference engine (FP32 and int8), a PyTorch training pipeline, a CLI, a
 local WebUI, and an evaluation harness.
 
-The project started from a 235M base model: continued pretraining on ~8 GB of
-book text, three generations of SFT, and one round of on-policy corrections
-(v4). The engine is derived from [llama2.c](https://github.com/karpathy/llama2.c)
-and does not need a GPU to chat.
+**No pretrained shortcut:** the 235M base model was also trained from scratch
+by me (16 blocks, dim 1024, vocab 32k, 256-token window). On top of it, I ran
+continued pretraining on ~8 GB of book text, three SFT generations, and one
+round of on-policy corrections (v4). The engine is derived from
+[llama2.c](https://github.com/karpathy/llama2.c) and does not need a GPU to
+chat.
 
 > **Weights, corpus and SFT/COT data are not in this repository.** Weights are
 > distributed in [Releases](https://github.com/Zeus-animi/athena-500m/releases);
@@ -22,8 +24,8 @@ I did not want another chatbot. I wanted to prove that you can **train,
 fine-tune, and run a Portuguese LLM** on consumer hardware with code a single
 person can read.
 
-Athena started from a small base model, a pile of books, a rented GPU for a few
-hours, and the stubbornness to understand every step. There is no magic: there
+Athena started from a small base model I trained myself, a pile of books, a
+rented GPU for a few hours, and the stubbornness to understand every step. There is no magic: there
 is a tokenizer, a loss mask, checkpoints, quantization, and a lot of
 evaluation. If I could do it with this kit, so can you.
 
@@ -40,8 +42,9 @@ training inspiration come from **babyllama.c** — Andrej Karpathy's
 in PyTorch and runs it in a single C file. [`EN10/BabyLlama`](https://github.com/EN10/BabyLlama)
 was also a reference for small-model training.
 
-What is mine: the Portuguese corpus, the 16-to-37 block expansion, turn-based
-SFT, the on-policy corrections, Q80, the WebUI, the tests, and the docs.
+What is mine: the 235M base model training, the Portuguese corpus, the 16-to-37
+block expansion, turn-based SFT, the on-policy corrections, Q80, the WebUI, the
+tests, and the docs.
 
 ![Athena WebUI in chat mode](docs/screenshots/webui-chat.jpeg)
 

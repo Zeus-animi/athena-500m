@@ -5,9 +5,24 @@ corpus was assembled, what each version changed, which decisions were made,
 and what went wrong. The numbers come from the logs in `entregas/` and the
 reports in `avaliacoes/`.
 
+## Why
+
+I did not want another chatbot. I wanted to prove that you can train,
+fine-tune, and run a Portuguese LLM on consumer hardware with code a single
+person can read. Athena started from a small base model I trained myself, a
+pile of books, a rented GPU for a few hours, and the stubbornness to understand
+every step. There is no magic: there is a tokenizer, a loss mask, checkpoints,
+quantization, and a lot of evaluation. If I could do it with this kit, so can
+you.
+
+That is why the engine, scripts, and docs are here. The data is not, because of
+copyright. The idea is simple: **swap the corpus for yours and build your own
+LLM**.
+
 ## One-page summary
 
-1. A **235M** base model already existed (16 blocks, dim 1024, vocab 32k).
+1. I had already trained a **235M** base model from scratch (16 blocks,
+   dim 1024, vocab 32k).
 2. The book corpus came from ~18k files (EPUB, MOBI, PDF, TXT), cleaned,
    deduplicated, and split by book: **1,714,031 training excerpts** and
    **19,677 validation excerpts**, **8.06 billion characters**.
@@ -23,9 +38,10 @@ reports in `avaliacoes/`.
 
 ## 1. The starting point: 235M
 
-The base model was a 16-block transformer, dim 1024, hidden 2752, 16 heads,
-32k vocabulary, and a 256-token window. It already spoke Portuguese and served
-as a starting point, but it was shallow and had a short context.
+The base model — trained from scratch by me — was a 16-block transformer,
+dim 1024, hidden 2752, 16 heads, 32k vocabulary, and a 256-token window. It
+already spoke Portuguese and served as a starting point, but it was shallow
+and had a short context.
 
 Instead of training 500M from scratch, the choice was to **expand depth**:
 

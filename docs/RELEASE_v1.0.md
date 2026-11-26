@@ -6,15 +6,16 @@
 
 A Athena 500M é uma LLM de 500.837.376 parâmetros em português brasileiro que
 roda em CPU. Esta release reúne **todos os pesos** das versões v2, v3 e v4-B,
-nos formatos FP32 e Q80 int8, além do modelo base de 235M para quem quiser
-re-treinar do zero.
+nos formatos FP32 e Q80 int8, além do modelo base de 235M — **também treinado
+do zero por mim** — para quem quiser re-treinar do zero.
 
 ## Por que eu fiz isso
 
 Eu não queria só mais um chatbot. Queria provar que dá para **treinar, ajustar
 e rodar uma LLM em português** com hardware de consumidor e com código que uma
-pessoa consegue ler. A Athena nasceu de um modelo base pequeno, um monte de
-livros, uma GPU alugada por algumas horas e a teimosia de entender cada etapa.
+pessoa consegue ler. A Athena nasceu de um modelo base pequeno que eu mesmo
+treinei, um monte de livros, uma GPU alugada por algumas horas e a teimosia de
+entender cada etapa.
 
 Se eu consegui com esse kit, outras pessoas também conseguem. Por isso a
 engine, os scripts e a documentação estão no repositório. Os dados não estão,
@@ -72,14 +73,16 @@ modelo base antes de uso comercial dos pesos.
 
 Athena 500M is a 500,837,376-parameter Brazilian Portuguese LLM that runs on
 CPU. This release contains **all weights** for v2, v3, and v4-B in FP32 and
-Q80 int8, plus the 235M base model for retraining.
+Q80 int8, plus the 235M base model — **also trained from scratch by me** — for
+retraining.
 
 ### Why I built this
 
 I did not want another chatbot. I wanted to prove that you can **train,
 fine-tune, and run a Portuguese LLM** on consumer hardware with code a single
-person can read. Athena started from a small base model, a pile of books, a
-rented GPU for a few hours, and the stubbornness to understand every step.
+person can read. Athena started from a small base model I trained myself, a
+pile of books, a rented GPU for a few hours, and the stubbornness to understand
+every step.
 
 If I could do it with this kit, so can you. That is why the engine, scripts, and
 docs are in the repository. The data is not, because of copyright. The idea is

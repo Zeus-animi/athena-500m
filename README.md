@@ -6,10 +6,12 @@
 com engine de inferência em C (FP32 e int8), pipeline de treino em PyTorch,
 CLI, WebUI local e harness de avaliação.
 
-O projeto foi feito do zero em cima de um modelo base de 235M: pré-treino
-continuado em ~8 GB de texto de livros, três gerações de SFT e uma rodada de
-correções *on-policy* (v4). A engine é derivada do [llama2.c](https://github.com/karpathy/llama2.c)
-e não precisa de GPU para conversar.
+**Nada de modelo pronto:** o modelo base de 235M também foi treinado do zero
+por mim (16 blocos, dim 1024, vocab 32k, janela 256). Em cima dele, fiz
+pré-treino continuado em ~8 GB de texto de livros, três gerações de SFT e uma
+rodada de correções *on-policy* (v4). A engine é derivada do
+[llama2.c](https://github.com/karpathy/llama2.c) e não precisa de GPU para
+conversar.
 
 > **Pesos, corpus e dados de SFT/COT não ficam neste repositório.** Os pesos
 > são distribuídos em [Releases](https://github.com/Zeus-animi/athena-500m/releases)
@@ -23,8 +25,8 @@ Eu não queria só mais um chatbot. Queria provar que dá para **treinar,
 ajustar e rodar uma LLM em português** com hardware de consumidor e com código
 que cabe na cabeça de uma pessoa.
 
-A Athena nasceu de um modelo base pequeno, um monte de livros, uma GPU alugada
-por algumas horas e a teimosia de entender cada etapa. Não tem mágica: tem
+A Athena nasceu de um modelo base pequeno que eu mesmo treinei, um monte de
+livros, uma GPU alugada por algumas horas e a teimosia de entender cada etapa. Não tem mágica: tem
 tokenizer, máscara de loss, checkpoint, quantização e muita avaliação. Se eu
 consegui com esse kit, outras pessoas também conseguem.
 
@@ -41,8 +43,9 @@ de Andrej Karpathy, que mostra como treinar um "baby Llama 2" em PyTorch e
 rodá-lo em um único arquivo C. O [`EN10/BabyLlama`](https://github.com/EN10/BabyLlama)
 também foi uma referência de treino pequeno.
 
-O que é meu: o corpus em português, a expansão de 16 para 37 blocos, o SFT em
-turnos, as correções on-policy, o Q80, a WebUI, os testes e a documentação.
+O que é meu: o treino do modelo base de 235M, o corpus em português, a
+expansão de 16 para 37 blocos, o SFT em turnos, as correções on-policy, o Q80,
+a WebUI, os testes e a documentação.
 
 ![WebUI da Athena em modo conversa](docs/screenshots/webui-chat.jpeg)
 

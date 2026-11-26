@@ -20,8 +20,8 @@ parâmetros.
 | Posição | RoPE, theta 10000 |
 | Saída | embedding atado (`tok_embeddings.weight = output.weight`) |
 
-O modelo base original tinha 16 blocos. Para chegar a 37, o
-`scripts/finetune.py` usa `expand_depth`: cada bloco original é mantido e
+O modelo base — treinado do zero pelo autor — tinha 16 blocos. Para chegar a
+37, o `scripts/finetune.py` usa `expand_depth`: cada bloco original é mantido e
 blocos clonados são inseridos com `wo` e `w2` zerados. Como as duas conexões
 residuais do bloco clonado começam em zero, a função do modelo não muda no
 passo zero; o pré-treino seguinte aprende a usar a profundidade extra.

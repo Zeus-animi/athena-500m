@@ -11,8 +11,9 @@ relatórios em `avaliacoes/`.
 
 Eu não queria só mais um chatbot. Queria provar que dá para treinar, ajustar e
 rodar uma LLM em português com hardware de consumidor e com código que uma
-pessoa consegue ler. A Athena nasceu de um modelo base pequeno, um monte de
-livros, uma GPU alugada por algumas horas e a teimosia de entender cada etapa.
+pessoa consegue ler. A Athena nasceu de um modelo base pequeno que eu mesmo
+treinei, um monte de livros, uma GPU alugada por algumas horas e a teimosia de
+entender cada etapa.
 Não tem mágica: tem tokenizer, máscara de loss, checkpoint, quantização e muita
 avaliação. Se eu consegui com esse kit, outras pessoas também conseguem.
 
@@ -22,7 +23,8 @@ sua própria LLM**.
 
 ## Resumo em uma página
 
-1. Um modelo base de **235M** (16 blocos, dim 1024, vocab 32k) já existia.
+1. Um modelo base de **235M** (16 blocos, dim 1024, vocab 32k) foi treinado do
+   zero por mim.
 2. O corpus de livros foi extraído de ~18 mil arquivos (EPUB, MOBI, PDF, TXT),
    limpo, deduplicado e dividido por livro: **1.714.031 trechos** de treino e
    **19.677** de validação, **8,06 bilhões de caracteres**.
@@ -39,10 +41,10 @@ sua própria LLM**.
 
 ## 1. O ponto de partida: 235M
 
-O modelo base era um transformer de 16 blocos, dim 1024, hidden 2752, 16
-cabeças, vocabulário de 32.000 tokens e janela de 256. Ele já falava português
-e servia como ponto de partida, mas tinha pouca profundidade e uma janela
-curta.
+O modelo base — treinado do zero por mim — era um transformer de 16 blocos,
+dim 1024, hidden 2752, 16 cabeças, vocabulário de 32.000 tokens e janela de
+256. Ele já falava português e servia como ponto de partida, mas tinha pouca
+profundidade e uma janela curta.
 
 Em vez de treinar 500M do zero, a opção foi **expandir a profundidade**:
 

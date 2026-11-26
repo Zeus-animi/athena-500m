@@ -3,8 +3,8 @@
 Há três níveis de reprodução:
 
 1. **Rodar** os modelos publicados (só engine + pesos).
-2. **Re-treinar** a partir do checkpoint base de 235M e do corpus original
-   (o corpus não é público; você precisa do seu).
+2. **Re-treinar** a partir do checkpoint base de 235M (treinado do zero pelo
+   autor) e do corpus original (o corpus não é público; você precisa do seu).
 3. **Treinar do zero** com um modelo base aleatório e o seu corpus.
 
 ## 0. Ambiente
