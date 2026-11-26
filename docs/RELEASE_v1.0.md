@@ -1,5 +1,11 @@
 # Athena 500M — v1.0
 
+> **Status:** Q80 (v4-B, v3, v2) e o base 235M já estão disponíveis. Os três
+> arquivos FP32 entram em seguida.
+>
+> **Status:** Q80 (v4-B, v3, v2) and the 235M base are available. The three
+> FP32 files will follow.
+
 **Português** · [English below](#english)
 
 ## O que é
