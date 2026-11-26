@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Athena</title>
+<style>
+  :root{--bg:#0f1115;--card:#181b21;--line:#2a2f38;--txt:#e6e8ee;--muted:#8b93a3;--ac:#19c37d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:14px}
+  header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);
+         position:sticky;top:0;background:var(--bg);z-index:2;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0}
+  .tabs{display:flex;gap:6px;margin-left:8px}
+  .tab{padding:6px 12px;border-radius:20px;border:1px solid var(--line);cursor:pointer;color:var(--muted)}
+  .tab.on{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+  .stat{color:var(--muted);font-size:12px;margin-left:auto}
+  select,input,button{background:var(--card);color:var(--txt);border:1px solid var(--line);
+        border-radius:8px;padding:7px 10px;font:inherit}
+  button{cursor:pointer}
+  #login{max-width:340px;margin:12vh auto;background:var(--card);border:1px solid var(--line);
+         border-radius:12px;padding:22px;text-align:center}
+  #login input{width:100%;margin:12px 0;text-align:center;letter-spacing:4px;font-size:20px}
+  #login button{width:100%;background:var(--ac);color:#111;border:0;font-weight:600;padding:10px}
+  #wrap{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:52px;background:var(--bg)}
+  tr:hover{background:#141821}
+  .p{color:#9ecbff}.r{color:#cfe8d8}
+  .num{color:var(--muted);font-variant-numeric:tabular-nums}
+  .seed{color:#ffd479;font-variant-numeric:tabular-nums;cursor:pointer}
+  .pill{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:20px;
+        padding:1px 8px;font-size:11px;color:var(--muted)}
+  /* conversas */
+  .conv{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+  .conv > summary{padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+  .conv .meta{color:var(--muted);font-size:12px}
+  .turn{padding:8px 14px;border-top:1px solid var(--line)}
+  .turn .who{font-size:11px;color:var(--muted);margin-bottom:2px}
+  .turn.u{background:#121720}.turn.b{background:#0f1419}
+  .turn .tags{font-size:11px;color:var(--muted);margin-top:4px}
+  @media(max-width:760px){th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6),
+    th:nth-child(7),td:nth-child(7),th:nth-child(8),td:nth-child(8){display:none}}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>🔒 Admin Athena</h1>
+  <input id="pw" type="password" placeholder="senha">
+  <button onclick="entrar()">Entrar</button>
+  <div class="stat" id="lerr" style="color:#ff6b6b;margin-top:8px;margin-left:0"></div>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <h1>📊 Admin</h1>
+    <div class="tabs">
+      <div class="tab on" id="tab_ger" onclick="setTab('ger')">Gerações</div>
+      <div class="tab" id="tab_conv" onclick="setTab('conv')">Conversas</div>
+    </div>
+    <span class="stat" id="stats"></span>
+    <input id="filter" placeholder="filtrar" oninput="render()" style="width:160px">
+    <label class="stat" style="margin-left:0"><input type="checkbox" id="auto" checked> auto</label>
+    <button onclick="load()">↻</button>
+    <button onclick="sair()">sair</button>
+  </header>
+  <div id="wrap"><div id="ger"></div><div id="conv" style="display:none"></div></div>
+</div>
+
+<script>
+let DATA=[], timer=null, PW="", TAB="ger";
+const $=s=>document.querySelector(s);
+function esc(value){
+  return String(value ?? "").replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+}
+function fmt(s){ if(s==null)return "—"; return s<1000?s+"ms":(s/1000).toFixed(1)+"s"; }
+
+async function readAdminLog(){
+  const response = await fetch("/api/admin/log", {
+    headers: {Authorization: "Bearer " + encodeURIComponent(PW)}
+  });
+  if(!response.ok) throw new Error(response.status === 401 ? "Acesso indisponível ou senha incorreta." : "Falha ao ler histórico.");
+  const result = await response.json();
+  DATA = result.log || [];
+}
+async function entrar(){
+  PW=$("#pw").value;
+  $("#lerr").textContent="";
+  try{
+    await readAdminLog();
+    $("#login").style.display="none";
+    $("#app").style.display="block";
+    $("#pw").value="";
+    render();
+    clearInterval(timer);
+    timer=setInterval(()=>{ if($("#auto").checked) load(); },4000);
+  }catch(error){ $("#lerr").textContent=error.message; }
+}
+function sair(){ clearInterval(timer); PW=""; location.reload(); }
+async function load(){
+  try{ await readAdminLog(); render(); }
+  catch(error){ $("#stats").textContent=error.message; }
+}
+function setTab(t){ TAB=t; $("#tab_ger").classList.toggle("on",t==="ger"); $("#tab_conv").classList.toggle("on",t==="conv");
+  $("#ger").style.display=t==="ger"?"block":"none"; $("#conv").style.display=t==="conv"?"block":"none"; render(); }
+
+function render(){
+  const q=$("#filter").value.toLowerCase();
+  const rows=DATA.filter(d=>!q || (d.prompt||"").toLowerCase().includes(q) || (d.resposta||"").toLowerCase().includes(q));
+  const secs=DATA.filter(d=>d.secs).map(d=>d.secs);
+  const avgs=secs.length?(secs.reduce((a,b)=>a+b,0)/secs.length).toFixed(2):"—";
+  const tk=DATA.filter(d=>d.tok_s).map(d=>d.tok_s);
+  const avgt=tk.length?(tk.reduce((a,b)=>a+b,0)/tk.length).toFixed(1):"—";
+  $("#stats").textContent=`${DATA.length} gerações · ${avgs}s · ${avgt} tok/s`;
+  if(TAB==="ger") renderGer(rows); else renderConv(q);
+}
+
+function renderGer(rows){
+  let h=`<table><tr><th>hora</th><th>IP</th><th>modelo</th><th>seed</th><th>params</th>
+         <th>tempo</th><th>tok/s</th><th>prompt → resposta</th></tr>`;
+  for(const d of rows){
+    const par=`t${d.temp} p${d.topp} k${d.topk} a${d.minp} g${d.ngram} r${d.rep}/${d.repn} Q${d.qp} n${d.max_new_tokens ?? d.nt}`;
+    h+=`<tr>
+      <td class="num">${esc(String(d.when ?? "").slice(11))}<div class="stat">${esc(String(d.when ?? "").slice(0,10))}</div></td>
+      <td class="num">${esc(d.client_ip || "-")}</td>
+      <td><span class="pill">${esc(String(d.model ?? "").split("/").pop())}</span></td>
+      <td><span class="seed" data-seed="${esc(d.seed)}" title="copiar">${esc(d.seed)}</span></td>
+      <td class="stat">${esc(par)}</td>
+      <td class="num">${fmt(d.secs?Math.round(d.secs*1000):null)}</td>
+      <td class="num">${d.tok_s?d.tok_s.toFixed(1):"—"}</td>
+      <td><span class="p">${esc(d.prompt||"")}</span><br><span class="r">${esc(d.resposta||"")}</span></td>
+    </tr>`;
+  }
+  $("#ger").innerHTML=h+"</table>";
+}
+
+function renderConv(q){
+  // agrupa por chat_id (mantendo ordem)
+  const map=new Map();
+  for(const d of DATA){
+    const id=d.chat_id ?? ("solo-"+d.when);
+    if(!map.has(id)) map.set(id, {title:d.chat_title||"(sem título)", rows:[]});
+    map.get(id).rows.push(d);
+  }
+  let h="";
+  for(const [id,c] of map){
+    const rows=c.rows.slice().reverse(); // cronológico
+    if(q && !rows.some(d=>(d.prompt||"").toLowerCase().includes(q)||(d.resposta||"").toLowerCase().includes(q))) continue;
+    const last=rows[rows.length-1];
+    h+=`<details class="conv" open><summary>
+      <b>${esc(c.title)}</b>
+      <span class="meta">#${esc(id)} · ${rows.length} turnos · último ${esc(String(last.when ?? "").slice(11))} · ${esc(String(last.model ?? "").split("/").pop())}</span>
+    </summary>`;
+    for(const d of rows){
+      // historico (se houver)
+      for(const hm of (d === rows[0] && Array.isArray(d.history) ? d.history : [])){
+        h+=`<div class="turn ${hm.role==="user"?"u":"b"}"><div class="who">${hm.role==="user"?"Você":"Athena"}</div>${esc(hm.content)}</div>`;
+      }
+      h+=`<div class="turn u"><div class="who">Você</div>${esc(d.prompt||"")}</div>`;
+      h+=`<div class="turn b"><div class="who">Athena</div>${esc(d.resposta||"")}
+          <div class="tags">seed <b class="seed" data-seed="${esc(d.seed)}">${esc(d.seed)}</b> ·
+          ${fmt(d.secs?Math.round(d.secs*1000):null)} · ${d.tok_s?d.tok_s.toFixed(1):"—"} tok/s ·
+          temp ${esc(d.temp)} top_p ${esc(d.topp)} top_k ${esc(d.topk)}</div></div>`;
+    }
+    h+=`</details>`;
+  }
+  $("#conv").innerHTML = h || "<p class='stat'>Nenhuma conversa ainda. Gere algo na WebUI.</p>";
+}
+
+document.addEventListener("click", (event) => {
+  const item = event.target.closest("[data-seed]");
+  if (item && navigator.clipboard) navigator.clipboard.writeText(item.dataset.seed).catch(() => {});
+});
+$("#pw").addEventListener("keydown",e=>{ if(e.key==="Enter") entrar(); });
+</script>
+</body>
+</html>

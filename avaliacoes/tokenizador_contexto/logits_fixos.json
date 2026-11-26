@@ -1,0 +1,160 @@
+{
+  "prompt": "O meu papagaio se chama Tito.\r\nQual é o nome dele? 😊",
+  "ids": [
+    1,
+    76,
+    507,
+    1281,
+    3357,
+    54,
+    58,
+    4816,
+    13982,
+    26883,
+    2488,
+    85,
+    26,
+    627,
+    1048,
+    26925,
+    26868,
+    0
+  ],
+  "steps": 40,
+  "posicoes_comparadas": 23,
+  "vocabulario": 32000,
+  "motores": {
+    "runq": {
+      "exact_logits": true,
+      "threads": 2,
+      "model": "/run/media/zeus/9cb8cd4f-f529-4708-b752-457840a1c090/LLM/New-Athena/modelos-v4/athena-500m-1024-v4b-q80.bin",
+      "prompt": "O meu papagaio se chama Tito.\r\nQual é o nome dele? 😊",
+      "steps": 40,
+      "rows": [
+        {
+          "engine": "runq",
+          "version": "baseline",
+          "repeat": 0,
+          "load_s": 0.000996,
+          "prefill_s": 0.674636,
+          "decode_s": 1.047252,
+          "decode_tokens": 22,
+          "rss_kib": 536628,
+          "prompt_tokens": 18
+        },
+        {
+          "engine": "runq",
+          "version": "updated",
+          "repeat": 0,
+          "load_s": 0.001156,
+          "prefill_s": 0.393055,
+          "decode_s": 0.898898,
+          "decode_tokens": 22,
+          "rss_kib": 536860,
+          "prompt_tokens": 18
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "load_s": 0.000996,
+          "prefill_s": 0.674636,
+          "decode_s": 1.047252,
+          "rss_kib": 536628
+        },
+        "updated": {
+          "load_s": 0.001156,
+          "prefill_s": 0.393055,
+          "decode_s": 0.898898,
+          "rss_kib": 536860
+        }
+      },
+      "prompt_ids": [
+        1,
+        76,
+        507,
+        1281,
+        3357,
+        54,
+        58,
+        4816,
+        13982,
+        26883,
+        2488,
+        85,
+        26,
+        627,
+        1048,
+        26925,
+        26868,
+        0
+      ],
+      "logit_vectors": 23
+    },
+    "run": {
+      "exact_logits": true,
+      "threads": 2,
+      "model": "/run/media/zeus/9cb8cd4f-f529-4708-b752-457840a1c090/LLM/New-Athena/modelos-v4/athena-500m-1024-v4b-fp32.bin",
+      "prompt": "O meu papagaio se chama Tito.\r\nQual é o nome dele? 😊",
+      "steps": 40,
+      "rows": [
+        {
+          "engine": "run",
+          "version": "baseline",
+          "repeat": 0,
+          "load_s": 0.002005,
+          "prefill_s": 1.157729,
+          "decode_s": 3.420695,
+          "decode_tokens": 22,
+          "rss_kib": 1973056,
+          "prompt_tokens": 18
+        },
+        {
+          "engine": "run",
+          "version": "updated",
+          "repeat": 0,
+          "load_s": 0.001888,
+          "prefill_s": 1.558499,
+          "decode_s": 3.484248,
+          "decode_tokens": 22,
+          "rss_kib": 1973152,
+          "prompt_tokens": 18
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "load_s": 0.002005,
+          "prefill_s": 1.157729,
+          "decode_s": 3.420695,
+          "rss_kib": 1973056
+        },
+        "updated": {
+          "load_s": 0.001888,
+          "prefill_s": 1.558499,
+          "decode_s": 3.484248,
+          "rss_kib": 1973152
+        }
+      },
+      "prompt_ids": [
+        1,
+        76,
+        507,
+        1281,
+        3357,
+        54,
+        58,
+        4816,
+        13982,
+        26883,
+        2488,
+        85,
+        26,
+        627,
+        1048,
+        26925,
+        26868,
+        0
+      ],
+      "logit_vectors": 23
+    }
+  }
+}

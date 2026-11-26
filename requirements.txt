@@ -1,0 +1,6 @@
+# Inferência / WebUI / testes
+numpy>=1.24
+torch>=2.0
+
+# Opcional: usado por scripts/validar_sft_novo.py para checar idioma
+# langdetect>=1.0.9

@@ -1,0 +1,14 @@
+Chat com memória (formato SFT). 'sair' encerra; 'limpar' apaga o contexto.
+Janela de 1024 tokens; turnos antigos saem quando ela enche.
+
+Você: Athena: Athena! Que legal, viu?
+
+Você: Athena: A cidade é linda demais pra uma caminhada.
+
+Você: Athena: Ahhh, entendi! Eu sou Athena e tô aqui pra ajudar você a resolver seus problemas...
+
+Você: Athena: Athena, é Athena! Pode me chamar de Athena.
+
+Você: Athena: “Eu li A Odisseia do Mar há 13 anos...
+
+Você: 

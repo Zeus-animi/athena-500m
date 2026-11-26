@@ -1,0 +1,89 @@
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+16233 dados/sft_v3/train.jsonl
+ok: 16233 exemplos; 16233 documentos; 0 sem alvos descartados; 886638 tokens uteis; 1s
+Device: cuda | dtype efetivo: torch.bfloat16
+GPU: NVIDIA GeForce RTX 5090 | VRAM: 33.8 GB
+Carregando pre-treinado: checkpoints/sft_v2/final_model_sft.bin
+  wq[0] std=0.022401 (pre-treinado, nao aleatorio)
+Parâmetros treináveis: 500,837,376 | 37 blocos | janela de 1024 tokens
+Dataset pre-tokenizado: 16233 exemplos
+Dataset: 210 exemplos (lazy)
+Dataset pre-tokenizado: 38968 exemplos
+Validação inicial dialogo:geral (loss por token): 2.7995
+Validação inicial dialogo:memória (loss por token): 0.8375
+Validação inicial prosa (loss por token): 3.2573
+  ep1 step 1/1016 | loss 2.5622 | 1s | 17536 pos/s | 1785 uteis/s | janelas 32/32466
+  ep1 step 10/1016 | loss 2.8312 | 3s | 32643 pos/s | 5049 uteis/s | janelas 320/32466
+  ep1 step 20/1016 | loss 2.6851 | 6s | 33296 pos/s | 5497 uteis/s | janelas 640/32466
+  ep1 step 40/1016 | loss 2.2943 | 12s | 33552 pos/s | 5876 uteis/s | janelas 1280/32466
+  ep1 step 60/1016 | loss 1.7850 | 18s | 33671 pos/s | 5932 uteis/s | janelas 1920/32466
+  ep1 step 80/1016 | loss 1.4436 | 23s | 33546 pos/s | 6121 uteis/s | janelas 2560/32466
+  ep1 step 100/1016 | loss 1.2325 | 29s | 33675 pos/s | 6061 uteis/s | janelas 3200/32466
+  ep1 step 120/1016 | loss 1.1838 | 35s | 33768 pos/s | 6057 uteis/s | janelas 3840/32466
+  ep1 step 140/1016 | loss 1.2731 | 40s | 33729 pos/s | 6112 uteis/s | janelas 4480/32466
+  ep1 step 160/1016 | loss 1.0669 | 46s | 33806 pos/s | 6078 uteis/s | janelas 5120/32466
+  ep1 step 180/1016 | loss 1.1566 | 52s | 33787 pos/s | 6097 uteis/s | janelas 5760/32466
+  ep1 step 200/1016 | loss 1.1229 | 57s | 33736 pos/s | 6128 uteis/s | janelas 6400/32466
+  checkpoint: checkpoints/sft_v3/ckpt_step200.pt
+  ep1 step 220/1016 | loss 1.1099 | 65s | 32672 pos/s | 5863 uteis/s | janelas 7040/32466
+  ep1 step 240/1016 | loss 1.1366 | 71s | 32731 pos/s | 5896 uteis/s | janelas 7680/32466
+  ep1 step 260/1016 | loss 1.1662 | 76s | 32693 pos/s | 5979 uteis/s | janelas 8320/32466
+  ep1 step 280/1016 | loss 1.1321 | 82s | 32764 pos/s | 5972 uteis/s | janelas 8960/32466
+  ep1 step 300/1016 | loss 1.0848 | 87s | 32763 pos/s | 6028 uteis/s | janelas 9600/32466
+  ep1 step 320/1016 | loss 0.9833 | 93s | 32845 pos/s | 6020 uteis/s | janelas 10240/32466
+  ep1 step 340/1016 | loss 1.1323 | 98s | 32893 pos/s | 6040 uteis/s | janelas 10880/32466
+  ep1 step 360/1016 | loss 1.0983 | 104s | 32965 pos/s | 6041 uteis/s | janelas 11520/32466
+  ep1 step 380/1016 | loss 1.0828 | 110s | 33027 pos/s | 6035 uteis/s | janelas 12160/32466
+  ep1 step 400/1016 | loss 1.0427 | 115s | 33027 pos/s | 6056 uteis/s | janelas 12800/32466
+  checkpoint: checkpoints/sft_v3/ckpt_step400.pt
+  ep1 step 420/1016 | loss 1.1687 | 123s | 32568 pos/s | 5940 uteis/s | janelas 13440/32466
+  ep1 step 440/1016 | loss 1.2606 | 129s | 32651 pos/s | 5927 uteis/s | janelas 14080/32466
+  ep1 step 460/1016 | loss 1.2292 | 136s | 32723 pos/s | 5923 uteis/s | janelas 14720/32466
+  ep1 step 480/1016 | loss 1.3548 | 141s | 32764 pos/s | 5942 uteis/s | janelas 15360/32466
+  ep1 step 500/1016 | loss 1.3017 | 146s | 32790 pos/s | 5972 uteis/s | janelas 16000/32466
+Época 1: 2030/2030 lotes (148s)
+  checkpoint: checkpoints/sft_v3/ckpt_epoch1.pt
+Validação dialogo:geral (loss por token): 2.7744
+Validação dialogo:memória (loss por token): 0.6740
+Validação prosa (loss por token): 3.3165
+  ep2 step 520/1016 | loss 1.0802 | 418s | 11871 pos/s | 2171 uteis/s | janelas 16617/32466
+  ep2 step 540/1016 | loss 0.9515 | 424s | 12148 pos/s | 2226 uteis/s | janelas 17257/32466
+  ep2 step 560/1016 | loss 0.9574 | 429s | 12383 pos/s | 2280 uteis/s | janelas 17897/32466
+  ep2 step 580/1016 | loss 0.9000 | 434s | 12627 pos/s | 2333 uteis/s | janelas 18537/32466
+  ep2 step 600/1016 | loss 0.9854 | 440s | 12921 pos/s | 2383 uteis/s | janelas 19177/32466
+  checkpoint: checkpoints/sft_v3/ckpt_step600.pt
+  ep2 step 620/1016 | loss 0.9601 | 448s | 13178 pos/s | 2415 uteis/s | janelas 19817/32466
+  ep2 step 640/1016 | loss 0.9090 | 453s | 13415 pos/s | 2464 uteis/s | janelas 20457/32466
+  ep2 step 660/1016 | loss 0.9756 | 459s | 13675 pos/s | 2510 uteis/s | janelas 21097/32466
+  ep2 step 680/1016 | loss 0.9898 | 465s | 13914 pos/s | 2556 uteis/s | janelas 21737/32466
+  ep2 step 700/1016 | loss 0.9019 | 471s | 14180 pos/s | 2598 uteis/s | janelas 22377/32466
+  ep2 step 720/1016 | loss 0.9516 | 477s | 14427 pos/s | 2641 uteis/s | janelas 23017/32466
+  ep2 step 740/1016 | loss 0.8926 | 483s | 14666 pos/s | 2679 uteis/s | janelas 23657/32466
+  ep2 step 760/1016 | loss 0.9047 | 489s | 14917 pos/s | 2716 uteis/s | janelas 24297/32466
+  ep2 step 780/1016 | loss 0.9146 | 495s | 15132 pos/s | 2756 uteis/s | janelas 24937/32466
+  ep2 step 800/1016 | loss 0.9034 | 500s | 15332 pos/s | 2797 uteis/s | janelas 25577/32466
+  checkpoint: checkpoints/sft_v3/ckpt_step800.pt
+  ep2 step 820/1016 | loss 0.9330 | 508s | 15497 pos/s | 2822 uteis/s | janelas 26217/32466
+  ep2 step 840/1016 | loss 0.9701 | 513s | 15700 pos/s | 2859 uteis/s | janelas 26857/32466
+  ep2 step 860/1016 | loss 0.9096 | 519s | 15868 pos/s | 2897 uteis/s | janelas 27497/32466
+  ep2 step 880/1016 | loss 1.0565 | 524s | 16049 pos/s | 2935 uteis/s | janelas 28137/32466
+  ep2 step 900/1016 | loss 0.9545 | 530s | 16268 pos/s | 2965 uteis/s | janelas 28777/32466
+  ep2 step 920/1016 | loss 1.0038 | 536s | 16444 pos/s | 3000 uteis/s | janelas 29417/32466
+  ep2 step 940/1016 | loss 0.8739 | 542s | 16629 pos/s | 3032 uteis/s | janelas 30057/32466
+  ep2 step 960/1016 | loss 0.9315 | 547s | 16801 pos/s | 3065 uteis/s | janelas 30697/32466
+  ep2 step 980/1016 | loss 0.9834 | 553s | 16960 pos/s | 3100 uteis/s | janelas 31337/32466
+  ep2 step 1000/1016 | loss 0.9119 | 558s | 17120 pos/s | 3131 uteis/s | janelas 31977/32466
+  checkpoint: checkpoints/sft_v3/ckpt_step1000.pt
+  ep2 step 1016/1016 | loss 0.9625 | 564s | 17192 pos/s | 3143 uteis/s | janelas 32466/32466
+Época 2: 2030/2030 lotes (564s)
+  checkpoint: checkpoints/sft_v3/ckpt_epoch2.pt
+Validação dialogo:geral (loss por token): 2.8690
+Validação dialogo:memória (loss por token): 0.7181
+Validação prosa (loss por token): 3.3997
+Cobertura: 32466/32466 janelas | 1,773,276 tokens uteis | 9,701,104 posicoes
+Exportado: checkpoints/sft_v3/final_model_sft.bin.tmp
+Modelo exportado: checkpoints/sft_v3/final_model_sft.bin
+Concluido!
+dim=1024 hidden=2752 layers=37 heads=16 kv=16 vocab=32000 seq=1024
+Exportado q80: checkpoints/sft_v3/athena-500m-1024-v3-q80.bin
+V3_FIM 2026-11-22T20:02:54+00:00

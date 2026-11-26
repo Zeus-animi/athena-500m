@@ -1,0 +1,29 @@
+# Hashes dos modelos
+
+## Final — v2 (escolhida)
+
+```
+29e8d8cf75a3e8962edda85cfc3d58853329010517168e7b5d79681a23f70343  athena-500m-1024-q80.bin
+e1a6ab0b7a6dbe55584bf3845fc6fdca83bedcbc58db14bf171e279cf6212980  athena-500m-1024-fp32.bin
+```
+
+## V4-B (atual)
+
+```
+062f6824f88be2b8fd71524e54fa708a8575d3228e9da7f59ddf8dc461c80d07  athena-500m-1024-v4b-fp32.bin
+c209bfbec7062c1ac92149fadfbce0e3d942bfb3e06036f71efae5bb65ac8b6f  athena-500m-1024-v4b-q80.bin
+```
+
+## V3 época 1 (anterior)
+
+```
+22a74d8ce729d9e5a478fb3d3539916596528fb3459a1f8dfece48ccf2ddccdb  athena-500m-1024-epoch1-q80.bin
+73d759e5ecf31709b4fa12fd32926b8132f2808250018099380079c124dbefeb  athena-500m-1024-epoch1-fp32.bin
+```
+
+## 235M (base)
+
+```
+2e0faf663faeb744ea8d2f20bdc2f6398947c86bbcd59ddddb888c639b67a426  athena-235m-q80.bin
+7037817e501df43b20c58e5abdee1218826e290b5e7d0d33cdc663895c816ce5  athena-235m-fp32.bin
+```

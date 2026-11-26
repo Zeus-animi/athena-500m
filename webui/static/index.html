@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Athena</title>
+<style>
+  :root{font-family:system-ui,sans-serif;color:#eff1f8;background:#161922;color-scheme:dark;
+        --panel:#1b1f2b;--surface:#222838;--line:#343c51;--muted:#aeb7cf;--accent:#b7cbff}
+  *{box-sizing:border-box}
+  body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:255px minmax(0,1fr);overflow:hidden}
+  button,select,input,textarea{font:inherit;color:inherit}
+  button,select{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+  button{cursor:pointer}
+  button:hover:not(:disabled){border-color:var(--accent)}
+  button:disabled{opacity:.5;cursor:default}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  [hidden]{display:none!important}
+  aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;display:flex;
+        flex-direction:column;gap:16px;min-height:0}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px;padding:4px}
+  .brand span{background:var(--accent);color:#1b2745;border-radius:8px;width:28px;height:28px;display:grid;place-items:center}
+  #newchat{text-align:left}
+  #chats{flex:1;overflow:auto;min-height:0}
+  .chat-item{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .chat-item button{background:transparent;border-color:transparent}
+  .chat-item .title{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-item .title[aria-current="true"]{background:var(--surface);border-color:var(--line)}
+  .chat-item .remove{color:var(--muted);font-size:16px}
+  .side-footer{display:grid;gap:7px}
+  .side-footer button,.side-footer a{text-align:left;color:var(--muted);font-size:14px}
+  .side-footer a{padding:8px 12px}
+  main{display:grid;min-height:0;grid-template-rows:auto auto minmax(0,1fr) auto}
+  header{height:auto;min-height:66px;padding:10px clamp(12px,4vw,38px);border-bottom:1px solid var(--line);
+         display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .toolbar{display:flex;align-items:center;gap:10px}
+  .model{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #model-info{color:var(--muted);font-size:13px}
+  #menu,#overlay{display:none}
+  #thread{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  #messages,#welcome{width:min(100%,800px);margin:auto;padding:28px clamp(14px,4vw,34px)}
+  #welcome{padding-top:clamp(42px,12vh,120px)}
+  #welcome h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;margin:0}
+  #welcome p{color:var(--muted);margin:8px 0 23px}
+  .examples{display:flex;gap:8px;flex-wrap:wrap}
+  .examples button{text-align:left}
+  article{margin:0 0 20px}
+  article .role{color:var(--muted);font-size:13px;font-weight:650;margin-bottom:6px}
+  article .content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+  article.user{background:var(--surface);border:1px solid var(--line);padding:12px 16px;border-radius:12px}
+  article.bot{padding:3px 16px}
+  article small{display:block;color:var(--muted);margin-top:7px}
+  .pending .content:empty::after{content:"Preparando resposta…";color:var(--muted)}
+  .composer{width:min(100%,800px);margin:auto;padding:10px clamp(12px,4vw,34px) 16px}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px;
+       display:flex;align-items:end;gap:8px}
+  textarea{background:transparent;border:0;flex:1;min-width:0;resize:none;min-height:40px;max-height:160px;padding:8px}
+  .primary{background:var(--accent);color:#172139;font-weight:700}
+  #status{margin:8px 3px 0;color:var(--muted);font-size:13px;min-height:1.4em;overflow-wrap:anywhere}
+  #status.error{color:#ffb9b8}
+  dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;
+         width:min(94vw,470px);max-height:88dvh;padding:20px}
+  dialog::backdrop{background:#0c0f17b8}
+  dialog h2{margin:0 0 12px;font-size:19px}
+  .field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;
+         border-bottom:1px solid var(--line);font-size:14px}
+  .field input[type=number]{width:94px;background:var(--surface);border:1px solid var(--line);padding:5px;border-radius:5px}
+  dialog details{margin:14px 0}
+  dialog summary{cursor:pointer;color:var(--accent)}
+  #close-settings{margin-top:14px}
+  @media(max-width:690px){
+    body{grid-template-columns:minmax(0,1fr)}
+    aside{position:fixed;inset:0 auto 0 0;width:min(82vw,255px);transform:translateX(-100%);z-index:3;visibility:hidden}
+    aside.open{transform:none;visibility:visible}
+    #menu{display:block}
+    #overlay.open{display:block;position:fixed;inset:0;background:#0c0f17b8;z-index:2;
+                  border:0;border-radius:0;width:100%;height:100%}
+    .model{gap:4px}
+    #model-info{font-size:12px}
+  }
+  .views{display:flex;gap:6px;padding:8px clamp(12px,4vw,38px);border-bottom:1px solid var(--line)}
+  .views button{background:transparent;border-color:transparent}
+  .views [aria-pressed=true]{color:var(--accent);background:var(--surface);border-color:var(--line)}
+  #comparison{overflow:auto;padding:clamp(16px,4vw,40px)}
+  #comparison h1{font-size:clamp(24px,3vw,34px);margin:0 0 8px}
+  #comparison p{color:var(--muted)}
+  #comp-question{white-space:pre-wrap;overflow-wrap:anywhere}
+  .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+  .result{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+  .result h2{margin:0 0 8px;font-size:18px}
+  .result select{max-width:100%;margin-bottom:10px}
+  .result small{margin:0 0 14px}
+  @media(max-width:800px){.results{grid-template-columns:1fr}}
+</style>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside id="side" aria-label="Conversas">
+  <div class="brand"><span aria-hidden="true">A</span>Athena</div>
+  <button id="newchat" type="button">Nova conversa</button>
+  <nav id="chats" aria-label="Histórico local"></nav>
+  <div class="side-footer">
+    <button id="clearchats" type="button">Limpar conversas</button>
+    <a id="admin" href="/admin" target="_blank" rel="noopener" hidden>Painel administrativo</a>
+  </div>
+</aside>
+<button id="overlay" aria-label="Fechar lista de conversas" type="button"></button>
+<main>
+  <header>
+    <div class="toolbar">
+      <button id="menu" type="button" aria-controls="side" aria-expanded="false">Conversas</button>
+      <div class="model" id="model-picker">
+        <select id="model" aria-label="Modelo da Athena" disabled><option>Carregando…</option></select>
+        <span id="model-info"></span>
+      </div>
+    </div>
+    <button id="settings" type="button">Configurações</button>
+  </header>
+  <nav class="views" aria-label="Modo de geração">
+    <button id="chat-view" aria-controls="thread" aria-pressed="true">Conversa</button>
+    <button id="compare-view" aria-controls="comparison" aria-pressed="false">Comparar</button>
+  </nav>
+  <section id="comparison" hidden>
+    <h1>Comparar modelos</h1>
+    <p>Escolha dois modelos. Cada um recebe o mesmo prompt uma vez, com a mesma seed e sem histórico.</p>
+    <strong id="comp-question"></strong>
+    <div class="results">
+      <article class="result"><h2><label for="compare-a">Primeiro modelo</label></h2><select id="compare-a" disabled></select><small id="state-a">Aguardando prompt</small><div class="content" id="answer-a"></div></article>
+      <article class="result"><h2><label for="compare-b">Segundo modelo</label></h2><select id="compare-b" disabled></select><small id="state-b">Aguardando prompt</small><div class="content" id="answer-b"></div></article>
+    </div>
+  </section>
+  <section id="thread" aria-label="Mensagens">
+    <div id="welcome">
+      <h1>Athena</h1>
+      <p>Modelo de 500 milhões de parâmetros em português, rodando na CPU.</p>
+      <div class="examples">
+        <button type="button" data-prompt="Quem é você?">Quem é você?</button>
+        <button type="button" data-prompt="Como funciona a fotossíntese?">Explique a fotossíntese</button>
+        <button type="button" data-prompt="Escreva uma história curta sobre um farol.">Escreva uma história curta</button>
+      </div>
+    </div>
+    <div id="messages" hidden></div>
+  </section>
+  <div class="composer">
+    <form id="composer">
+      <textarea id="prompt" rows="1" maxlength="16384" placeholder="Escreva uma mensagem…" aria-label="Mensagem"></textarea>
+      <button id="stop" type="button" hidden>Parar</button>
+      <button id="send" class="primary" type="submit" disabled>Enviar</button>
+    </form>
+    <p id="status" role="status">Enter para enviar · Shift+Enter para quebrar linha</p>
+  </div>
+</main>
+
+<dialog id="settings-dialog">
+  <h2>Configurações de geração</h2>
+  <label class="field">Usar histórico da conversa<input type="checkbox" id="memory" checked></label>
+  <label class="field">Threads da CPU<input type="number" id="threads" value="2"></label>
+  <label class="field">Máximo de tokens novos<input type="number" id="max_tokens" value="128"></label>
+  <label class="field">Janela total (0 = automática)<input type="number" id="nt" value="0"></label>
+  <label class="field">Resposta<select id="short"><option value="0">Completa</option><option value="1">Uma frase</option></select></label>
+  <label class="field">Temperatura<input type="number" id="temp" value="0.7" step="0.05"></label>
+  <details>
+    <summary>Amostragem avançada</summary>
+    <label class="field">Top-p<input type="number" id="topp" value="0.9" step="0.01"></label>
+    <label class="field">Top-k<input type="number" id="topk" value="40"></label>
+    <label class="field">Min-p<input type="number" id="minp" value="0.05" step="0.01"></label>
+    <label class="field">Bloqueio de n-gramas<input type="number" id="ngram" value="3"></label>
+    <label class="field">Penalidade de repetição<input type="number" id="rep" value="1.15" step="0.05"></label>
+    <label class="field">Janela da penalidade<input type="number" id="repn" value="64"></label>
+    <label class="field">Probabilidade de evitar pergunta final<input type="number" id="qp" value="0" step="0.05"></label>
+    <label class="field">Seed (0 = aleatória)<input type="number" id="seed" value="0"></label>
+  </details>
+  <button id="close-settings" class="primary" type="button">Pronto</button>
+</dialog>
+</body>
+</html>

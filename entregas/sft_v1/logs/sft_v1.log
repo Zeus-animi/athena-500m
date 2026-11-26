@@ -1,0 +1,32 @@
+Device: cuda | dtype efetivo: torch.bfloat16
+GPU: NVIDIA GeForce RTX 5090 | VRAM: 33.8 GB
+Carregando pre-treinado: checkpoints/pretreino_integral/final_model_sft.bin
+  wq[0] std=0.022402 (pre-treinado, nao aleatorio)
+Parâmetros treináveis: 500,837,376 | 37 blocos | janela de 1024 tokens
+Dataset pre-tokenizado: 6233 exemplos
+Dataset: 210 exemplos (lazy)
+Dataset pre-tokenizado: 38968 exemplos
+Validação inicial dialogo:geral (loss por token): 4.0073
+Validação inicial dialogo:memória (loss por token): 3.9960
+Validação inicial prosa (loss por token): 2.9770
+  ep1 step 1/195 | loss 4.1024 | 1s | 21248 pos/s | 1970 uteis/s | janelas 32/6233
+  ep1 step 10/195 | loss 3.3562 | 4s | 34686 pos/s | 5199 uteis/s | janelas 320/6233
+  ep1 step 20/195 | loss 3.0067 | 8s | 35368 pos/s | 5461 uteis/s | janelas 640/6233
+  ep1 step 40/195 | loss 2.8864 | 16s | 35921 pos/s | 5339 uteis/s | janelas 1280/6233
+  ep1 step 60/195 | loss 2.8202 | 24s | 35927 pos/s | 5563 uteis/s | janelas 1920/6233
+  ep1 step 80/195 | loss 2.8237 | 32s | 35994 pos/s | 5567 uteis/s | janelas 2560/6233
+  ep1 step 100/195 | loss 2.7720 | 39s | 36006 pos/s | 5626 uteis/s | janelas 3200/6233
+  ep1 step 120/195 | loss 2.7428 | 48s | 36084 pos/s | 5561 uteis/s | janelas 3840/6233
+  ep1 step 140/195 | loss 2.6907 | 56s | 36141 pos/s | 5561 uteis/s | janelas 4480/6233
+  ep1 step 160/195 | loss 2.6707 | 64s | 36228 pos/s | 5499 uteis/s | janelas 5120/6233
+  ep1 step 180/195 | loss 2.6878 | 72s | 36262 pos/s | 5498 uteis/s | janelas 5760/6233
+  ep1 step 195/195 | loss 2.6765 | 78s | 36207 pos/s | 5545 uteis/s | janelas 6233/6233
+Época 1: 780/780 lotes (78s)
+  checkpoint: checkpoints/sft_integral/ckpt_epoch1.pt
+Validação dialogo:geral (loss por token): 2.7946
+Validação dialogo:memória (loss por token): 0.8714
+Validação prosa (loss por token): 3.2484
+Cobertura: 6233/6233 janelas | 431,084 tokens uteis | 2,814,840 posicoes
+Exportado: checkpoints/sft_integral/final_model_sft.bin.tmp
+Modelo exportado: checkpoints/sft_integral/final_model_sft.bin
+Concluido!

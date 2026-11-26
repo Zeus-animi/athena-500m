@@ -1,0 +1,37 @@
+# Pesos e artefatos grandes (baixe em Releases ou gere localmente)
+modelos-v2/*.bin
+modelos-v3/*.bin
+modelos-v4/*.bin
+modelos-235m/*.bin
+checkpoints/
+upload/
+dados/
+*.bin
+!tokenizer.bin
+*.pt
+*.zst
+*.part
+*.partial
+
+# Binários compilados
+run
+runq
+run-portable
+runq-portable
+work/
+*.o
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs e estado local
+webui/geracoes.jsonl
+*.log
+!entregas/**/*.log
+!docs/**/*.log
+
+# Sistema
+.DS_Store

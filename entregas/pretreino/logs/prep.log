@@ -1,0 +1,26 @@
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+== ambiente ==
+torch 2.14.1+cu132 NVIDIA GeForce RTX 5090 cap (12, 0) bf16 OK
+name, memory.total [MiB], power.limit [W], driver_version
+NVIDIA GeForce RTX 5090, 32607 MiB, 575.00 W, 615.71.09
+overlay         100G   24G   77G  24% /
+== descompressão ==
+== auxiliares (tokenizer, suplemento, manifesto) ==
+== hashes ==
+train.jsonl: OK
+valid.jsonl: OK
+modelos-novos/final_model_sft.bin: OK
+== corpus integral ==
+integral: 1714250 trechos | suplemento escrito: 219 | descartes: {'sem_texto': 0, 'idioma': 0, 'livro_na_validacao': 0, 'texto_na_validacao': 0, 'duplicado_no_treino': 0}
+== tokenização ==
+== pretok: /workspace/New-Athena/dados/livros_train/train_integral.jsonl (20 workers) ==
+ok: 3390993 exemplos; 1714250 documentos; 0 sem alvos descartados; 1955034788 tokens uteis; 757s
+== pretok: /workspace/New-Athena/dados/livros_valid/valid.jsonl (8 workers) ==
+ok: 38968 exemplos; 19677 documentos; 0 sem alvos descartados; 22537721 tokens uteis; 14s
+== pretok: /workspace/New-Athena/dados/sft_train/train.jsonl (8 workers) ==
+ok: 6233 exemplos; 6233 documentos; 0 sem alvos descartados; 431084 tokens uteis; 1s
+== cobertura esperada ==
+dados/livros_train/tokens.meta.json | janelas 3390993 | documentos 1714250 | uteis 1955034788 | posicoes 3472376832
+dados/livros_valid/tokens.meta.json | janelas 38968 | documentos 19677 | uteis 22537721 | posicoes 39903232
+dados/sft_train/tokens.meta.json | janelas 6233 | documentos 6233 | uteis 431084 | posicoes 6382592
+PREPARAR_SOMENTE=1: preparação e tokenização concluídas; parando antes do treino.

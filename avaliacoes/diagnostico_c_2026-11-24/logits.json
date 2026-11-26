@@ -1,0 +1,44 @@
+{
+  "fp32": {
+    "pytorch_vs_c": {
+      "posicoes": 15,
+      "mesmos_top1": 15,
+      "rmse": 2.471243134597873e-06,
+      "erro_max": 2.193450927734375e-05
+    },
+    "fp32_vs_q80": {
+      "posicoes": 15,
+      "mesmos_top1": 15,
+      "rmse": 0.06306302807512337,
+      "erro_max": 0.33732080459594727
+    }
+  },
+  "v3-fp32": {
+    "pytorch_vs_c": {
+      "posicoes": 15,
+      "mesmos_top1": 15,
+      "rmse": 2.2000289101512027e-06,
+      "erro_max": 1.7642974853515625e-05
+    },
+    "fp32_vs_q80": {
+      "posicoes": 15,
+      "mesmos_top1": 14,
+      "rmse": 0.05356847460313069,
+      "erro_max": 0.3217639923095703
+    }
+  },
+  "v2-fp32": {
+    "pytorch_vs_c": {
+      "posicoes": 15,
+      "mesmos_top1": 15,
+      "rmse": 2.1064425248453088e-06,
+      "erro_max": 1.9550323486328125e-05
+    },
+    "fp32_vs_q80": {
+      "posicoes": 15,
+      "mesmos_top1": 15,
+      "rmse": 0.058762066588029724,
+      "erro_max": 0.2862696647644043
+    }
+  }
+}

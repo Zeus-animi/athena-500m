@@ -1,0 +1,14 @@
+Chat com memória (formato SFT). 'sair' encerra; 'limpar' apaga o contexto.
+Janela de 1024 tokens; turnos antigos saem quando ela enche.
+
+Você: Athena: Sou a Maria, mãe de Jesus.
+
+Você: Athena: Minha preferência é o monte Etna!
+
+Você: Athena: Nossa, que nome lindo!
+
+Você: Athena: Hum -ade at 21 aninhos então, né?
+
+Você: Athena: Ah, que maravilha! Tipo aquelas livrarias tipo "Babilônia" ou "Cidade Eterna"?
+
+Você: 
