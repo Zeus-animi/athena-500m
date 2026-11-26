@@ -1,12 +1,14 @@
 # Créditos e licenças de terceiros
 
-## llama2.c
+## llama2.c / babyllama.c
 
 Os motores em C (`run.c`, `runq.c`), os headers `engine_*.h`, o formato binário
 de pesos e partes de `scripts/model.py`, `scripts/tokenizer_bpe.py` e
-`scripts/llama2c_io.py` derivam do projeto **llama2.c**, de Andrej Karpathy:
-
-- https://github.com/karpathy/llama2.c
+`scripts/llama2c_io.py` derivam do projeto **babyllama.c** — o
+[**llama2.c**](https://github.com/karpathy/llama2.c) de Andrej Karpathy, que
+mostra como treinar um “baby Llama 2” em PyTorch e rodá-lo em um único arquivo
+C. O [`EN10/BabyLlama`](https://github.com/EN10/BabyLlama) também foi uma
+referência de treino pequeno.
 
 Licença original:
 

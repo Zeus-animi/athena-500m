@@ -1,9 +1,24 @@
 # Como o projeto foi feito
 
+[English version](HOW_WE_MADE_IT.en.md)
+
 Este documento conta a história técnica da Athena 500M: de onde veio o modelo,
 como o corpus foi montado, o que cada versão mudou, quais decisões foram
 tomadas e o que deu errado. Os números vêm dos logs em `entregas/` e dos
 relatórios em `avaliacoes/`.
+
+## Por que
+
+Eu não queria só mais um chatbot. Queria provar que dá para treinar, ajustar e
+rodar uma LLM em português com hardware de consumidor e com código que uma
+pessoa consegue ler. A Athena nasceu de um modelo base pequeno, um monte de
+livros, uma GPU alugada por algumas horas e a teimosia de entender cada etapa.
+Não tem mágica: tem tokenizer, máscara de loss, checkpoint, quantização e muita
+avaliação. Se eu consegui com esse kit, outras pessoas também conseguem.
+
+Por isso a engine, os scripts e a documentação estão aqui. Os dados não estão,
+por direitos autorais. A ideia é simples: **troque o corpus pelo seu e faça a
+sua própria LLM**.
 
 ## Resumo em uma página
 
@@ -267,3 +282,15 @@ com a mesma seed para os dois modelos.
 4. Medir perplexidade por categoria, não só a loss agregada.
 5. Publicar o tokenizer e o formato desde a primeira versão, para a
    reprodutibilidade não depender de binários opacos.
+
+## Projeto base
+
+A engine em C, o formato dos pesos e a inspiração do treino vêm do
+**babyllama.c** — o [`llama2.c`](https://github.com/karpathy/llama2.c) de Andrej
+Karpathy, que treina um “baby Llama 2” em PyTorch e roda em um único arquivo C.
+O [`EN10/BabyLlama`](https://github.com/EN10/BabyLlama) também foi uma
+referência de treino pequeno.
+
+O corpus em português, a expansão de 16 para 37 blocos, o SFT em turnos, as
+correções on-policy, o Q80, a WebUI, os testes e a documentação são a
+contribuição deste projeto.

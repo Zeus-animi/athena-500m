@@ -1,5 +1,7 @@
 # Athena 500M
 
+**Português** · [English](README.en.md)
+
 **Um LLM de 500 milhões de parâmetros em português brasileiro que roda em CPU**,
 com engine de inferência em C (FP32 e int8), pipeline de treino em PyTorch,
 CLI, WebUI local e harness de avaliação.
@@ -15,7 +17,38 @@ e não precisa de GPU para conversar.
 > [`docs/DADOS.md`](docs/DADOS.md) para o formato e como usar o seu próprio
 > corpus.
 
+## Por que eu fiz isso
+
+Eu não queria só mais um chatbot. Queria provar que dá para **treinar,
+ajustar e rodar uma LLM em português** com hardware de consumidor e com código
+que cabe na cabeça de uma pessoa.
+
+A Athena nasceu de um modelo base pequeno, um monte de livros, uma GPU alugada
+por algumas horas e a teimosia de entender cada etapa. Não tem mágica: tem
+tokenizer, máscara de loss, checkpoint, quantização e muita avaliação. Se eu
+consegui com esse kit, outras pessoas também conseguem.
+
+Por isso a engine, os scripts e a documentação estão aqui. Os dados não estão,
+por direitos autorais. A ideia é simples: **troque o corpus pelo seu e faça a
+sua própria LLM**. Não precisa ser a Athena, não precisa ser em português e não
+precisa ser 500M. Precisa ser sua.
+
+## Base
+
+Este projeto não começou do zero. A engine em C, o formato dos pesos e a
+inspiração do treino vêm do **babyllama.c** — o [`llama2.c`](https://github.com/karpathy/llama2.c)
+de Andrej Karpathy, que mostra como treinar um "baby Llama 2" em PyTorch e
+rodá-lo em um único arquivo C. O [`EN10/BabyLlama`](https://github.com/EN10/BabyLlama)
+também foi uma referência de treino pequeno.
+
+O que é meu: o corpus em português, a expansão de 16 para 37 blocos, o SFT em
+turnos, as correções on-policy, o Q80, a WebUI, os testes e a documentação.
+
 ![WebUI da Athena em modo conversa](docs/screenshots/webui-chat.jpeg)
+
+> **Bons takes:** testei os seis modelos com a mesma seed e escolhi as melhores
+> respostas de identidade, tarefa criativa, prosa, empatia e memória. Veja
+> [`docs/MELHORES_TAKES.md`](docs/MELHORES_TAKES.md).
 
 ## Estado atual
 
@@ -32,6 +65,15 @@ e não precisa de GPU para conversar.
 | Fallback | **v3 época 1** (melhor memória de dois turnos no teste qualitativo) |
 
 ![Comparação v3 × v4-B na WebUI](docs/screenshots/webui-compare.jpeg)
+
+## Melhores takes
+
+Teste completo dos seis modelos em [`docs/MELHORES_TAKES.md`](docs/MELHORES_TAKES.md).
+A memória de dois turnos e a comparação de empatia ficaram assim:
+
+![Memória de dois turnos no v4-B Q80](docs/screenshots/webui-memoria.jpeg)
+
+![v3 FP32 × v4-B FP32 em conversa empática](docs/screenshots/webui-empatia.jpeg)
 
 ## Início rápido
 
@@ -196,6 +238,8 @@ legalmente obtido — o formato está em [`docs/DADOS.md`](docs/DADOS.md).
   pesos, tokenizer, sampling e WebUI.
 - [`docs/COMO_FOI_FEITO.md`](docs/COMO_FOI_FEITO.md) — a história do projeto,
   com números, decisões, erros e lições.
+- [`docs/HOW_WE_MADE_IT.en.md`](docs/HOW_WE_MADE_IT.en.md) — English version of
+  the project story.
 - [`docs/REPRODUZINDO.md`](docs/REPRODUZINDO.md) — como rodar e como treinar
   com o seu corpus.
 - [`docs/DADOS.md`](docs/DADOS.md) — schema JSONL, tamanhos, limpeza e
@@ -204,6 +248,8 @@ legalmente obtido — o formato está em [`docs/DADOS.md`](docs/DADOS.md).
   crítica dos resultados.
 - [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) — ficha do modelo, uso pretendido
   e limitações.
+- [`docs/MELHORES_TAKES.md`](docs/MELHORES_TAKES.md) — teste dos seis modelos,
+  melhores respostas e falhas.
 - [`docs/INFRAESTRUTURA.md`](docs/INFRAESTRUTURA.md) — GPU usada, tempos,
   memória e dicas de reprodução.
 
